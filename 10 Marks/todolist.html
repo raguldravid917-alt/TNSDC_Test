@@ -1,0 +1,43 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>todolist</title>
+</head>
+<body>
+    <input id="task" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+let list = document.getElementById("list");
+let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+
+function show(){
+  list.innerHTML = "";
+  tasks.forEach((t,i)=>{
+    list.innerHTML += `
+      <li>
+        <span style="text-decoration:${t.done?'line-through':''}">${t.name}</span>
+        <button onclick="toggle(${i})">✓</button>
+        <button onclick="del(${i})">X</button>
+      </li>`;
+  });
+  localStorage.setItem("tasks",JSON.stringify(tasks));
+}
+show();
+
+function addTask(){
+  let t = document.getElementById("task").value;
+  if(t.trim() === "") return;
+  tasks.push({name:t, done:false});
+  show();
+}
+
+function toggle(i){ tasks[i].done = !tasks[i].done; show(); }
+function del(i){ tasks.splice(i,1); show(); }
+</script>
+
+</body>
+</html>

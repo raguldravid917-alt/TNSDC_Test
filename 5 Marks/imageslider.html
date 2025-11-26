@@ -1,0 +1,33 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>imageslider</title>
+</head>
+<body>
+    <img id="slide" src="myphoto.jpg" width="300">
+    <!-- <img id="slide" src="myphoto1.jpg" width="300">
+    <img id="slide" src="myphoto2.jpg" width="300"> -->
+
+<button onclick="prev()">Prev</button>
+<button onclick="next()">Next</button>
+
+<script>
+let images = ["myphoto1.jpg","myphoto2.jpg","myphoto.jpg"];
+let index = 0;
+
+function show(){ 
+  document.getElementById("slide").src = images[index]; 
+}
+
+setInterval(()=>{
+  index = (index+1) % images.length;
+  show();
+},3000);
+
+function next(){ index = (index+1)%images.length; show(); }
+function prev(){ index = (index-1+images.length)%images.length; show(); }
+</script>
+
+</body>
+</html>

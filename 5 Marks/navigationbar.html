@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+nav {
+  display: flex;
+  justify-content: space-between;
+  background: #333;
+  padding: 10px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+}
+.menu { display: flex; }
+.hamburger { display: none; cursor: pointer; color: #fff; }
+
+@media (max-width: 600px) {
+  .menu { 
+    display: none; 
+    flex-direction: column;
+  }
+  .hamburger { display: block; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <span class="hamburger" onclick="document.querySelector('.menu').style.display='block'">☰</span>
+  <div class="menu">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+</body>
+</html>
